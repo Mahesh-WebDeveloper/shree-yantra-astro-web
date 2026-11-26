@@ -457,6 +457,12 @@ body {
   display: none;
 }
 
+.syh__eyebrow-mobile,
+.syh__cta-label-mobile,
+.syh__sub-mobile {
+  display: none;
+}
+
 .syh__eyebrow {
   font-size: clamp(9.5px, 1vw, 11px);
   letter-spacing: 0.26em;
@@ -1991,6 +1997,18 @@ body {
 
 /* Phone-only art direction. Tablet and desktop keep the established hero. */
 @media (max-width: 600px) {
+  .syh__eyebrow-full,
+  .syh__cta-label-full,
+  .syh__sub-full {
+    display: none;
+  }
+
+  .syh__eyebrow-mobile,
+  .syh__cta-label-mobile,
+  .syh__sub-mobile {
+    display: inline;
+  }
+
   .syh {
     isolation: isolate;
     min-height: auto;
@@ -2435,29 +2453,42 @@ body {
     padding-top: 13px;
   }
 
+  .syh__eyebrow {
+    max-width: calc(100% - 34px);
+    padding-block: 0.36rem;
+  }
+
   .syh__mobile-cosmos {
     top: 37px;
     width: 150px;
   }
 
   .syh__title {
-    margin-top: 17px;
-    font-size: clamp(2rem, 9.8vw, 2.38rem);
+    margin-top: 13px;
+    font-size: clamp(1.72rem, 8.6vw, 2.05rem);
+    line-height: 1.1;
+  }
+
+  .syh__title > span[aria-hidden] {
+    gap: 0.12em;
+  }
+
+  .syh__line {
+    line-height: 1.1;
   }
 
   .syh__sub {
-    margin-top: 11px;
+    margin-top: 10px;
     font-size: 0.82rem;
     line-height: 1.48;
   }
 
   .syh__cta {
-    margin-top: 13px;
+    margin-top: 12px;
   }
 
-  .syh__trust {
-    display: grid;
-    margin-top: 10px;
+  .syh__trust-marquee {
+    display: none;
   }
 }
 

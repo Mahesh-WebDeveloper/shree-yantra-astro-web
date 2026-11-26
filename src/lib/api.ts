@@ -1,4 +1,5 @@
 import { normalizeActivePanchang } from '@/lib/panchangNormalize'
+import { correlationHeaders } from '@/lib/correlation'
 
 export type ApiLang = 'en' | 'hi'
 
@@ -32,7 +33,7 @@ export function resolveApiBase(): string {
   }
   const envUrl = import.meta.env.VITE_API_URL as string | undefined
   if (envUrl) return envUrl.replace(/\/$/, '')
-  return 'http://168.144.185.66:4000'
+  return 'https://api.shreeyantraastrology.com'
 }
 
 /** Resolved at request time so Netlify cannot bake http://… into the bundle at build. */
@@ -153,11 +154,15 @@ function authHeaders(): Record<string, string> {
   return authToken ? { Authorization: `Bearer ${authToken}` } : {}
 }
 
+function apiHeaders(extra?: Record<string, string>): Record<string, string> {
+  return { ...correlationHeaders(), ...authHeaders(), ...extra }
+}
+
 initAuthFromStorage()
 
 async function get<T>(path: string) {
   return requestJson<T>(() =>
-    fetchT(`${getApiBase()}${path}`, { headers: { ...authHeaders() } }),
+    fetchT(`${getApiBase()}${path}`, { headers: apiHeaders() }),
   )
 }
 
@@ -168,7 +173,7 @@ async function post<T>(path: string, body: unknown, timeoutMs?: number) {
       `${getApiBase()}${path}`,
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...authHeaders() },
+        headers: { 'Content-Type': 'application/json', ...apiHeaders() },
         body: JSON.stringify(body),
       },
       ms,
@@ -180,7 +185,7 @@ async function patch<T>(path: string, body: unknown = {}) {
   return requestJson<T>(() =>
     fetchT(`${getApiBase()}${path}`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json', ...authHeaders() },
+      headers: { 'Content-Type': 'application/json', ...apiHeaders() },
       body: JSON.stringify(body),
     }),
   )
@@ -1057,7 +1062,7 @@ export const getNameSuggestions = (input: KundliInput & { gender?: string }) =>
 
 async function getAuth<T>(path: string) {
   return requestJson<T>(() =>
-    fetchT(`${getApiBase()}${path}`, { headers: { ...authHeaders() } }),
+    fetchT(`${getApiBase()}${path}`, { headers: apiHeaders() }),
   )
 }
 
@@ -1068,7 +1073,7 @@ async function postAuth<T>(path: string, body: unknown, timeoutMs?: number) {
       `${getApiBase()}${path}`,
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...authHeaders() },
+        headers: { 'Content-Type': 'application/json', ...apiHeaders() },
         body: JSON.stringify(body),
       },
       ms,
@@ -1080,7 +1085,7 @@ async function putAuth<T>(path: string, body: unknown) {
   return requestJson<T>(() =>
     fetchT(`${getApiBase()}${path}`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json', ...authHeaders() },
+      headers: { 'Content-Type': 'application/json', ...apiHeaders() },
       body: JSON.stringify(body),
     }),
   )
@@ -1098,7 +1103,14 @@ export interface AuthUser {
 export const loginUser = (input: { identifier: string; password: string }) =>
   post<{ token: string; user: AuthUser }>('/api/auth/login', input)
 
-export interface OtpRequestResponse { sent: boolean; phone: string; devCode?: string }
+export interface OtpRequestResponse {
+  success: boolean
+  sent: boolean
+  message: string
+  requestId: string
+  cooldownSeconds: number
+  expiresInSeconds?: number
+}
 export interface VerifyOtpResponse {
   token: string
   user: AuthUser
@@ -1107,9 +1119,13 @@ export interface VerifyOtpResponse {
 }
 
 /** Same as mobile — +91XXXXXXXXXX */
-export const requestOtp = (phone: string) => post<OtpRequestResponse>('/api/auth/request-otp', { phone })
+export const requestOtp = (phone: string, lang: 'en' | 'hi') =>
+  post<OtpRequestResponse>('/api/auth/send-otp', { mobile: phone, lang })
 
-export const verifyOtp = (input: { phone: string; code: string; name?: string }) =>
+export const resendOtp = (phone: string, requestId: string, lang: 'en' | 'hi') =>
+  post<OtpRequestResponse>('/api/auth/resend-otp', { mobile: phone, requestId, lang })
+
+export const verifyOtp = (input: { mobile: string; otp: string; requestId: string; name?: string; lang: 'en' | 'hi' }) =>
   post<VerifyOtpResponse>('/api/auth/verify-otp', input)
 
 export const logoutServer = () => postAuth<{ ok: boolean }>('/api/auth/logout', {})
@@ -1457,7 +1473,7 @@ export const getRigvedaExplanation = (mandala: number, sukta: number, verse: num
     mandala,
     sukta,
     verse,
-    lang: apiLang,
+    lang: apiLang, 
   })
 
 // ── Generic Veda / Purana / Chalisa ──
@@ -1507,7 +1523,7 @@ export const getVedaExplanation = (veda: string, book: number, section: number, 
     veda,
     book,
     section,
-    verse,
+    verse,  
     lang: apiLang,
   })
 

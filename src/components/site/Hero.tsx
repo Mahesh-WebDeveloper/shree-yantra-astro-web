@@ -282,10 +282,15 @@ export function Hero() {
         >
           <span className="syh__bleed" aria-hidden />
           <motion.p variants={RISE} className="sy-eyebrow syh__eyebrow" lang={hi ? 'hi' : 'en'}>
-            {t(
-              'दैनिक जीवन के लिए संपूर्ण वैदिक ज्योतिष ऐप',
-              'A complete Vedic astrology app for everyday life',
-            )}
+            <span className="syh__eyebrow-full">
+              {t(
+                'दैनिक जीवन के लिए संपूर्ण वैदिक ज्योतिष ऐप',
+                'A complete Vedic astrology app for everyday life',
+              )}
+            </span>
+            <span className="syh__eyebrow-mobile">
+              {t('हर दिन के लिए वैदिक ज्योतिष', 'Vedic astrology for everyday life')}
+            </span>
           </motion.p>
 
           <motion.div className="syh__mobile-cosmos" variants={RISE} aria-hidden>
@@ -331,20 +336,28 @@ export function Hero() {
               copy push the device off the first screen. What is left is still
               a whole sentence — the tail carries the full stop. */}
           <motion.p className="syh__sub" variants={RISE}>
-            {t(
-              'श्री यंत्र में व्यक्तिगत जन्म कुंडली,',
-              'Shree Yantra brings personalised birth charts,',
-            )}
-            <span className="syh__sub-more">
+            <span className="syh__sub-full">
               {t(
-                ' शहर के अनुसार पंचांग, शुभ मुहूर्त, राशिफल और ज्योतिषीय जानकारी',
-                ' location-based Panchang, Muhurat, Rashifal and astrological guidance',
+                'श्री यंत्र में व्यक्तिगत जन्म कुंडली,',
+                'Shree Yantra brings personalised birth charts,',
+              )}
+              <span className="syh__sub-more">
+                {t(
+                  ' शहर के अनुसार पंचांग, शुभ मुहूर्त, राशिफल और ज्योतिषीय जानकारी',
+                  ' location-based Panchang, Muhurat, Rashifal and astrological guidance',
+                )}
+              </span>
+              {t(
+                ' के साथ धार्मिक ग्रंथ, आरती, मंत्र और कथाएँ एक ही ऐप में मिलती हैं।',
+                ' together with scriptures, aarti, mantras and devotional stories in one app.',
               )}
             </span>
-            {t(
-              ' के साथ धार्मिक ग्रंथ, आरती, मंत्र और कथाएँ एक ही ऐप में मिलती हैं।',
-              ' together with scriptures, aarti, mantras and devotional stories in one app.',
-            )}
+            <span className="syh__sub-mobile">
+              {t(
+                'व्यक्तिगत कुंडली, पंचांग, शुभ समय और वैदिक मार्गदर्शन — सब एक ही ऐप में।',
+                'Personalised Kundli, Panchang, shubh timings and Vedic guidance — all in one app.',
+              )}
+            </span>
           </motion.p>
 
           <motion.div className="syh__cta" variants={RISE}>
@@ -369,7 +382,12 @@ export function Hero() {
               >
                 <path d="M12 3v12M7 11l5 5 5-5M4 20h16" />
               </svg>
-              {t('Android ऐप डाउनलोड करें', 'Download the Android app')}
+              <span className="syh__cta-label-full">
+                {t('Android ऐप डाउनलोड करें', 'Download the Android app')}
+              </span>
+              <span className="syh__cta-label-mobile">
+                {t('ऐप डाउनलोड करें', 'Download app')}
+              </span>
             </a>
             <a
               className="sy-btn-ghost"
